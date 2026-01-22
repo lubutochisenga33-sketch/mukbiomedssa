@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D7377">
+  <meta name="description" content="Browse and discover biomedical research articles from the Biomedical Science Students Association">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MUK-BIOMEDSSA">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest-mobile.json">
+  <title>MUK-BIOMEDSSA Research App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .nav-item.active {
+      color: #0D7377;
+    }
+    .nav-item.active svg {
+      stroke: #0D7377;
+    }
+    .category-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(13, 115, 119, 0.15);
+    }
+    .research-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-50">
+  <div class="app-wrapper h-full w-full flex flex-col overflow-hidden" style="max-width: 430px; margin: 0 auto; background: #f8fafc;"><!-- Header -->
+   <header id="app-header" class="text-white px-5 py-4 flex items-center justify-between shadow-lg" style="flex-shrink: 0; background: linear-gradient(to right, #0D7377, #0D7377dd);">
+    <div class="flex items-center gap-3">
+     <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" /> <path d="M2 17l10 5 10-5" /> <path d="M2 12l10 5 10-5" />
+      </svg>
+     </div>
+     <div>
+      <h1 id="header-title" class="font-bold text-lg leading-tight">MUK-BIOMEDSSA</h1>
+      <p class="text-blue-100 text-xs">Research App</p>
+     </div>
+    </div><button class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-colors">
+     <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /> <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+     </svg></button>
+   </header><!-- Main Content Area -->
+   <main class="flex-1 overflow-auto"><!-- Home Screen -->
+    <div id="home-screen" class="screen active p-5 pb-24">
+     <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-5 mb-6 border border-blue-100">
+      <div class="flex items-start gap-3">
+       <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="#0D7377" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" />
+        </svg>
+       </div>
+       <div>
+        <h2 class="font-semibold text-slate-800 mb-1">Welcome!</h2>
+        <p id="welcome-text" class="text-slate-600 text-sm leading-relaxed">Stay Updated with the Latest Biomedical Research Discoveries</p>
+       </div>
+      </div>
+     </div>
+     <div class="space-y-4" id="research-cards"><!-- Research Card 1 -->
+      <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+       <div class="flex items-start justify-between mb-3"><span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-medium rounded-full">Oncology</span> <button class="text-slate-400 hover:text-0D7377 transition-colors">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+         </svg></button>
+       </div>
+       <h4 class="font-semibold text-slate-800 mb-2 leading-snug">Novel CAR-T Cell Therapy Shows Promise in Solid Tumor Treatment</h4>
+       <p class="text-slate-500 text-sm mb-3 line-clamp-2">A breakthrough study demonstrates enhanced efficacy of modified CAR-T cells targeting tumor microenvironment...</p>
+       <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+        </svg><span>Dr. Sarah Mitchell et al.</span> <span class="text-slate-300">•</span> <span>Harvard Medical School, USA</span>
+       </div>
+       <div class="flex gap-2"><button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: #0D7377;">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+         </svg> View PDF </button> <button class="bg-slate-100 text-slate-600 py-2.5 px-4 rounded-xl text-sm font-medium hover:bg-slate-200 transition-colors flex items-center gap-2">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+         </svg> Understand </button>
+       </div>
+      </div><!-- Research Card 2 -->
+      <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+       <div class="flex items-start justify-between mb-3"><span class="px-3 py-1 bg-green-50 text-green-600 text-xs font-medium rounded-full">Immunology</span> <button class="text-slate-400 hover:text-blue-600 transition-colors">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+         </svg></button>
+       </div>
+       <h4 class="font-semibold text-slate-800 mb-2 leading-snug">Gut Microbiome Modulation Enhances Immune Response to Vaccines</h4>
+       <p class="text-slate-500 text-sm mb-3 line-clamp-2">Research reveals how specific probiotic strains can significantly boost antibody production following vaccination...</p>
+       <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+        </svg><span>Prof. James Okello et al.</span> <span class="text-slate-300">•</span> <span>Makerere University, Uganda</span>
+       </div>
+       <div class="flex gap-2"><button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: #0D7377;">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+         </svg> View PDF </button> <button class="bg-slate-100 text-slate-600 py-2.5 px-4 rounded-xl text-sm font-medium hover:bg-slate-200 transition-colors flex items-center gap-2">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+         </svg> Understand </button>
+       </div>
+      </div><!-- Research Card 3 -->
+      <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+       <div class="flex items-start justify-between mb-3"><span class="px-3 py-1 bg-purple-50 text-purple-600 text-xs font-medium rounded-full">Molecular Biology</span> <button class="text-slate-400 hover:text-blue-600 transition-colors">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+         </svg></button>
+       </div>
+       <h4 class="font-semibold text-slate-800 mb-2 leading-snug">CRISPR-Cas9 Gene Editing Corrects Sickle Cell Disease in Clinical Trial</h4>
+       <p class="text-slate-500 text-sm mb-3 line-clamp-2">First successful application of gene editing technology shows complete reversal of sickle cell symptoms in patients...</p>
+       <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+        </svg><span>Dr. Emily Chen et al.</span> <span class="text-slate-300">•</span> <span>Stanford University, USA</span>
+       </div>
+       <div class="flex gap-2"><button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: #0D7377;">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+         </svg> View PDF </button> <button class="bg-slate-100 text-slate-600 py-2.5 px-4 rounded-xl text-sm font-medium hover:bg-slate-200 transition-colors flex items-center gap-2">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+         </svg> Understand </button>
+       </div>
+      </div><!-- Research Card 4 -->
+      <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+       <div class="flex items-start justify-between mb-3"><span class="px-3 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-full">Virology</span> <button class="text-slate-400 hover:text-blue-600 transition-colors">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+         </svg></button>
+       </div>
+       <h4 class="font-semibold text-slate-800 mb-2 leading-snug">Universal Influenza Vaccine Candidate Enters Phase III Trials</h4>
+       <p class="text-slate-500 text-sm mb-3 line-clamp-2">A novel vaccine targeting conserved viral proteins shows broad protection against multiple influenza strains...</p>
+       <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+        </svg><span>Dr. Amara Njoku et al.</span> <span class="text-slate-300">•</span> <span>University of Cape Town, SA</span>
+       </div>
+       <div class="flex gap-2"><button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: #0D7377;">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+         </svg> View PDF </button> <button class="bg-slate-100 text-slate-600 py-2.5 px-4 rounded-xl text-sm font-medium hover:bg-slate-200 transition-colors flex items-center gap-2">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+         </svg> Understand </button>
+       </div>
+      </div><!-- Research Card 5 -->
+      <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+       <div class="flex items-start justify-between mb-3"><span class="px-3 py-1 bg-amber-50 text-amber-600 text-xs font-medium rounded-full">Parasitology</span> <button class="text-slate-400 hover:text-blue-600 transition-colors">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+         </svg></button>
+       </div>
+       <h4 class="font-semibold text-slate-800 mb-2 leading-snug">New Antimalarial Drug Target Discovered in Plasmodium Metabolism</h4>
+       <p class="text-slate-500 text-sm mb-3 line-clamp-2">Researchers identify a critical enzyme pathway that could lead to development of next-generation malaria treatments...</p>
+       <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+        </svg><span>Prof. Grace Nakamya et al.</span> <span class="text-slate-300">•</span> <span>Makerere University, Uganda</span>
+       </div>
+       <div class="flex gap-2"><button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: #0D7377;">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+         </svg> View PDF </button> <button class="bg-slate-100 text-slate-600 py-2.5 px-4 rounded-xl text-sm font-medium hover:bg-slate-200 transition-colors flex items-center gap-2">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+         </svg> Understand </button>
+       </div>
+      </div>
+     </div>
+    </div><!-- Categories Screen -->
+    <div id="categories-screen" class="screen p-5 pb-24">
+     <h2 class="font-bold text-xl text-slate-800 mb-2">Research Categories</h2>
+     <p class="text-slate-500 text-sm mb-6">Explore research by specialty area</p>
+     <div class="grid grid-cols-2 gap-4" id="categories-grid"><!-- Categories will be loaded dynamically --></div>
+    </div><!-- Category Articles Screen -->
+    <div id="category-articles-screen" class="screen p-5 pb-24">
+     <div class="flex items-center gap-3 mb-4">
+      <button onclick="showScreen('categories')" class="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1">
+       <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" />
+       </svg>Back
+      </button>
+     </div>
+     <h2 id="category-title" class="font-bold text-xl text-slate-800 mb-2">Category Articles</h2>
+     <p class="text-slate-500 text-sm mb-4" id="category-count">0 articles</p>
+     <div id="category-articles-list" class="space-y-3"><!-- Articles will be populated here --></div>
+    </div><!-- About Screen -->
+    <div id="about-screen" class="screen p-5 pb-24">
+     <h2 id="about-page-title" class="font-bold text-xl text-slate-800 mb-2">About</h2>
+     <p id="about-page-subtitle" class="text-slate-500 text-sm mb-6">Learn more about our platform</p>
+     <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-6 text-white mb-6 text-center">
+      <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <svg width="40" height="40" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" /> <path d="M2 17l10 5 10-5" /> <path d="M2 12l10 5 10-5" />
+       </svg>
+      </div>
+      <h3 id="about-org-name-display" class="font-bold text-xl mb-2">MUK-BIOMEDSSA</h3>
+      <p id="about-org-tagline-display" class="text-blue-100 text-sm">Biomedical Science Students Association</p>
+     </div>
+     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-4">
+      <h4 class="font-semibold text-slate-800 mb-3">Our Mission</h4>
+      <p id="about-text" class="text-slate-600 text-sm leading-relaxed">To provide biomedical science students with accessible, curated research content that bridges the gap between academic literature and practical understanding, fostering the next generation of healthcare researchers and professionals.</p>
+     </div>
+     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-4">
+      <h4 class="font-semibold text-slate-800 mb-4">Key Features</h4>
+      <div class="space-y-3">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#0D7377" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+         </svg>
+        </div><span class="text-slate-600 text-sm">Curated research articles</span>
+       </div>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center flex-shrink-0">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+         </svg>
+        </div><span class="text-slate-600 text-sm">Research interpretation tools</span>
+       </div>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><rect x="3" y="3" width="7" height="7" /> <rect x="14" y="3" width="7" height="7" /> <rect x="14" y="14" width="7" height="7" /> <rect x="3" y="14" width="7" height="7" />
+         </svg>
+        </div><span class="text-slate-600 text-sm">Organized by specialty</span>
+       </div>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+         </svg>
+        </div><span class="text-slate-600 text-sm">Spotlight features</span>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+      <h4 class="font-semibold text-slate-800 mb-4">Contact Us</h4>
+      <div class="space-y-3">
+       <div class="flex items-center gap-3 text-sm text-slate-600">
+        <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /> <polyline points="22,6 12,13 2,6" />
+        </svg><span id="about-email-display">mukbiomedssa@gmail.com</span>
+       </div>
+       <div class="flex items-center gap-3 text-sm text-slate-600">
+        <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /> <circle cx="12" cy="10" r="3" />
+        </svg><span id="about-location-display">Mukuba University, Kitwe</span>
+       </div>
+      </div>
+     </div>
+    </div><!-- Understanding Screen -->
+    <div id="understanding-screen" class="screen p-5 pb-24">
+     <div class="flex items-center justify-between mb-4">
+      <h2 class="font-bold text-xl text-slate-800">Understanding Guide</h2>
+      <button onclick="closeUnderstanding()" class="text-slate-400 hover:text-slate-600">
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /> <line x1="6" y1="6" x2="18" y2="18" />
+       </svg>
+      </button>
+     </div>
+     <div id="understanding-content" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6">
+      <!-- Content will be populated here -->
+     </div>
+     <div id="understanding-pdfs" class="space-y-4">
+      <h3 class="font-semibold text-slate-800 text-sm">Learning Materials</h3>
+      <!-- PDF list will be populated here -->
+     </div>
+    </div>
+   <nav class="bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center" style="flex-shrink: 0;"><button class="nav-item active flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-colors" data-screen="home">
+     <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <polyline points="9 22 9 12 15 12 15 22" />
+     </svg><span class="text-xs font-medium">Home</span> </button> <button class="nav-item flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-colors text-slate-400" data-screen="categories">
+     <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" /> <rect x="14" y="3" width="7" height="7" /> <rect x="14" y="14" width="7" height="7" /> <rect x="3" y="14" width="7" height="7" />
+     </svg><span class="text-xs font-medium">Categories</span> </button> <button class="nav-item flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-colors text-slate-400" data-screen="about">
+     <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" />
+     </svg><span class="text-xs font-medium">About</span> </button>
+   </nav>
+  </div>
+  <script>
+    const defaultConfig = {
+      welcome_message: "Stay Updated with the Latest Biomedical Research Discoveries",
+      app_title: "MUK-BIOMEDSSA",
+
+      about_description: "To provide biomedical science students with accessible, curated research content that bridges the gap between academic literature and practical understanding, fostering the next generation of healthcare researchers and professionals.",
+      primary_color: "#0D7377",
+      secondary_color: "#f8fafc",
+      text_color: "#1e293b",
+      accent_color: "#16a34a",
+      surface_color: "#ffffff",
+      font_family: "Plus Jakarta Sans",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // ============================================
+    // COMPREHENSIVE SYNCHRONIZATION SYSTEM
+    // ============================================
+    
+    function syncAllData() {
+      console.log('=== FULL SYNC TRIGGERED ===');
+      
+      // Get all data from localStorage
+      const articles = JSON.parse(localStorage.getItem('muk_articles')) || [];
+      const appConfig = JSON.parse(localStorage.getItem('muk_config')) || defaultConfig;
+      const categories = JSON.parse(localStorage.getItem('muk_categories')) || {};
+      const archive = JSON.parse(localStorage.getItem('muk_archive')) || {};
+      const about = JSON.parse(localStorage.getItem('muk_about')) || {};
+      const understanding = JSON.parse(localStorage.getItem('muk_understanding')) || {};
+      const archivedArticles = JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+      
+      console.log('Synced data:', { articles, appConfig, categories, archive, about, understanding });
+      
+      // Update global config
+      config = { ...defaultConfig, ...appConfig };
+      console.log('Updated config:', config);
+      
+      // Apply configuration to UI
+      applyConfigToUI(config);
+      
+      // Update articles
+      window.articles = articles;
+      window.archivedArticles = archivedArticles;
+      
+      // Update categories
+      window.categories = categories;
+      window.archiveSettings = archive;
+      window.aboutSettings = about;
+      window.understandingMaterials = understanding;
+      
+      // Refresh all visible screens
+      refreshResearchCards();
+      loadCategoryCards();
+      
+      console.log('=== SYNC COMPLETE ===');
+    }
+    
+    function applyConfigToUI(config) {
+      console.log('Applying config to UI:', config);
+      
+      // Update header title
+      const headerTitle = document.getElementById('header-title');
+      if (headerTitle && config.app_title) {
+        headerTitle.textContent = config.app_title;
+        console.log('Updated header title to:', config.app_title);
+      }
+      
+      // Update welcome text
+      const welcomeText = document.getElementById('welcome-text');
+      if (welcomeText && config.welcome_message) {
+        welcomeText.textContent = config.welcome_message;
+        console.log('Updated welcome text');
+      }
+      
+      // Apply colors to header
+      const header = document.getElementById('app-header');
+      if (header && config.primary_color) {
+        header.style.background = `linear-gradient(to right, ${config.primary_color}, ${config.primary_color}dd)`;
+        console.log('Updated header color to:', config.primary_color);
+      }
+      
+      // Apply text color
+      if (config.text_color) {
+        document.documentElement.style.setProperty('--text-color', config.text_color);
+      }
+      
+      // Apply accent color to buttons
+      const buttons = document.querySelectorAll('[style*="background-color: #0D7377"]');
+      if (config.primary_color) {
+        buttons.forEach(btn => {
+          btn.style.backgroundColor = config.primary_color;
+        });
+      }
+      
+      // Update nav items color
+      const navItems = document.querySelectorAll('.nav-item.active');
+      if (config.primary_color) {
+        navItems.forEach(item => {
+          item.style.color = config.primary_color;
+        });
+      }
+    }
+    
+    function getArticles() {
+      const data = JSON.parse(localStorage.getItem('muk_articles')) || [];
+      console.log('Getting articles from localStorage:', data);
+      return data;
+    }
+    
+    function getArchivedArticles() {
+      return JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+    }
+    
+    function getUnderstandingMaterials() {
+      return JSON.parse(localStorage.getItem('muk_understanding')) || {};
+    }
+    
+    function getAppConfig() {
+      return JSON.parse(localStorage.getItem('muk_config')) || defaultConfig;
+    }
+
+    // Navigation functionality
+    const navItems = document.querySelectorAll('.nav-item');
+    const screens = document.querySelectorAll('.screen');
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const targetScreen = item.dataset.screen;
+        
+        // Update nav items
+        navItems.forEach(nav => nav.classList.remove('active'));
+        navItems.forEach(nav => nav.classList.add('text-slate-400'));
+        item.classList.add('active');
+        item.classList.remove('text-slate-400');
+        
+        // Update screens
+        screens.forEach(screen => screen.classList.remove('active'));
+        document.getElementById(`${targetScreen}-screen`).classList.add('active');
+      });
+    });
+
+    // Category handling
+    const categories = {
+      'Oncology': { color: 'bg-blue-50', textColor: '#0D7377' },
+      'Immunology': { color: 'bg-green-50', textColor: '#16a34a' },
+      'Molecular Biology': { color: 'bg-purple-50', textColor: '#9333ea' },
+      'Virology': { color: 'bg-red-50', textColor: '#dc2626' },
+      'Parasitology': { color: 'bg-amber-50', textColor: '#d97706' },
+      'Clinical Research': { color: 'bg-cyan-50', textColor: '#0891b2' },
+      'Pharmacology': { color: 'bg-pink-50', textColor: '#db2777' },
+      'Public Health': { color: 'bg-indigo-50', textColor: '#4f46e5' }
+    };
+
+    function loadCategoryCards() {
+      const categoriesGrid = document.getElementById('categories-grid');
+      if (!categoriesGrid) return;
+      
+      let categoryHTML = '';
+      for (const [categoryName, categoryData] of Object.entries(categories)) {
+        const categoryArticles = articles.filter(a => a.category === categoryName);
+        categoryHTML += `
+          <div class="category-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300 cursor-pointer hover:shadow-md" onclick="showCategoryArticles('${categoryName}')">
+            <div class="w-12 h-12 ${categoryData.color} rounded-xl flex items-center justify-center mb-3">
+              <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="${categoryData.textColor}" stroke-width="2"><circle cx="12" cy="12" r="3" /> <circle cx="12" cy="12" r="8" stroke-dasharray="4 2" /> <line x1="12" y1="2" x2="12" y2="4" /> <line x1="12" y1="20" x2="12" y2="22" /> <line x1="2" y1="12" x2="4" y2="12" /> <line x1="20" y1="12" x2="22" y2="12" /></svg>
+            </div>
+            <h3 class="font-semibold text-slate-800 mb-1">${categoryName}</h3>
+            <p class="text-slate-400 text-xs">${categoryArticles.length} Articles</p>
+          </div>
+        `;
+      }
+      categoriesGrid.innerHTML = categoryHTML;
+    }
+
+    function showCategoryArticles(categoryName) {
+      // Filter articles by category
+      const categoryArticles = articles.filter(a => a.category === categoryName);
+      
+      // Update header
+      document.getElementById('category-title').textContent = categoryName;
+      document.getElementById('category-count').textContent = `${categoryArticles.length} article${categoryArticles.length !== 1 ? 's' : ''}`;
+      
+      // Build articles list
+      let articlesHTML = '';
+      if (categoryArticles.length === 0) {
+        articlesHTML = '<p class="text-slate-500 text-center py-6">No articles in this category yet.</p>';
+      } else {
+        articlesHTML = categoryArticles.map((article) => {
+          const actualIndex = articles.findIndex(a => a.id === article.id);
+          return `
+          <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+            <div class="flex items-start justify-between mb-3">
+              <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-medium rounded-full">${article.category}</span>
+              <button class="text-slate-400 hover:text-blue-600 transition-colors">
+                <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
+              </button>
+            </div>
+            <h4 class="font-semibold text-slate-800 mb-2 leading-snug">${article.title}</h4>
+            <p class="text-slate-500 text-sm mb-3 line-clamp-2">${article.description}</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+              <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg>
+              <span>${article.authors}</span> <span class="text-slate-300">•</span> <span>${article.institution}</span>
+            </div>
+            <div class="flex gap-2">
+              <button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: #0D7377;" onclick="handlePdfAction(${actualIndex})">
+                <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" /></svg> View PDF
+              </button>
+            </div>
+          </div>
+        `;
+        }).join('');
+      }
+      
+      document.getElementById('category-articles-list').innerHTML = articlesHTML;
+      
+      // Show category articles screen
+      screens.forEach(screen => screen.classList.remove('active'));
+      document.getElementById('category-articles-screen').classList.add('active');
+      
+      // Update nav (deselect all)
+      navItems.forEach(nav => {
+        nav.classList.remove('active');
+        nav.classList.add('text-slate-400');
+      });
+    }
+
+    // Element SDK Integration
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      // Update welcome text
+      const welcomeText = document.getElementById('welcome-text');
+      if (welcomeText) {
+        welcomeText.textContent = config.welcome_message || defaultConfig.welcome_message;
+      }
+      
+      // Update header title
+      const headerTitle = document.getElementById('header-title');
+      if (headerTitle) {
+        headerTitle.textContent = config.app_title || defaultConfig.app_title;
+      }
+      
+      // Update about text
+      const aboutText = document.getElementById('about-text');
+      if (aboutText) {
+        aboutText.textContent = config.about_description || defaultConfig.about_description;
+      }
+      
+      // Apply colors
+      const appHeader = document.getElementById('app-header');
+      if (appHeader) {
+        appHeader.style.background = `linear-gradient(to right, ${config.primary_color || defaultConfig.primary_color}, ${config.primary_color || defaultConfig.primary_color}dd)`;
+      }
+      
+      document.body.style.backgroundColor = config.secondary_color || defaultConfig.secondary_color;
+      
+      // Apply font
+      const customFont = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${customFont}, sans-serif`;
+      
+      // Apply font size scaling
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              cfg.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              cfg.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => {
+            cfg.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => {
+            cfg.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ["welcome_message", cfg.welcome_message || defaultConfig.welcome_message],
+        ["app_title", cfg.app_title || defaultConfig.app_title],
+
+        ["about_description", cfg.about_description || defaultConfig.about_description]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Listen for Admin App Updates
+    let lastBroadcastTimestamp = 0;
+    let lastSyncHash = '';
+    
+    window.addEventListener('storage', function(e) {
+      if (e.key && e.key.startsWith('muk_')) {
+        console.log('Storage event detected for key:', e.key);
+        syncAllData();
+      }
+    });
+
+    window.addEventListener('mukAdminUpdate', function(e) {
+      handleAdminUpdate(e.detail);
+    });
+    
+    // Poll for updates - check ALL muk_ keys in localStorage
+    setInterval(function() {
+      // Create a hash of all muk_ keys and their values
+      let allData = '';
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('muk_')) {
+          const value = localStorage.getItem(key);
+          allData += key + ':' + value;
+        }
+      }
+      
+      // If data has changed, sync
+      if (allData !== lastSyncHash) {
+        lastSyncHash = allData;
+        console.log('Storage change detected, syncing...');
+        syncAllData();
+      }
+    }, 500); // Check every 500ms for more responsive updates
+
+    function handleAdminUpdate(update) {
+      const { action, data } = update;
+      console.log('=== ADMIN UPDATE RECEIVED ===', action, data);
+      
+      // Force sync all data on any update
+      syncAllData();
+    }
+
+    function updateCategories(categories) {
+      // Update category counts in the categories screen
+      const categoryCards = document.querySelectorAll('.category-card');
+      categoryCards.forEach((card, idx) => {
+        if (categories[idx]) {
+          const countElement = card.querySelector('p:last-child');
+          if (countElement) {
+            countElement.textContent = categories[idx].count + ' Articles';
+          }
+        }
+      });
+    }
+
+    function updateArchive(archiveData) {
+      // Update archive section titles
+      const archiveScreen = document.getElementById('archive-screen');
+      if (archiveScreen) {
+        const headings = archiveScreen.querySelectorAll('h2, p');
+        if (headings[0]) headings[0].textContent = archiveData.title || 'Research Archive';
+        if (headings[1]) headings[1].textContent = archiveData.subtitle || 'Browse all published research';
+      }
+    }
+
+    function updateAbout(aboutData) {
+      console.log('Updating about data from admin:', aboutData);
+      
+      try {
+        // Update page title
+        const pageTitle = document.getElementById('about-page-title');
+        if (pageTitle && aboutData.title) {
+          pageTitle.textContent = aboutData.title;
+        }
+        
+        // Update page subtitle
+        const pageSubtitle = document.getElementById('about-page-subtitle');
+        if (pageSubtitle && aboutData.subtitle) {
+          pageSubtitle.textContent = aboutData.subtitle;
+        }
+        
+        // Update organization name
+        const orgName = document.getElementById('about-org-name-display');
+        if (orgName && aboutData.orgName) {
+          orgName.textContent = aboutData.orgName;
+        }
+        
+        // Update organization tagline
+        const orgTagline = document.getElementById('about-org-tagline-display');
+        if (orgTagline && aboutData.orgTagline) {
+          orgTagline.textContent = aboutData.orgTagline;
+        }
+        
+        // Update mission text
+        const aboutText = document.getElementById('about-text');
+        if (aboutText && aboutData.mission) {
+          aboutText.textContent = aboutData.mission;
+        }
+        
+        // Update email
+        const emailDisplay = document.getElementById('about-email-display');
+        if (emailDisplay && aboutData.email) {
+          emailDisplay.textContent = aboutData.email;
+        }
+        
+        // Update location
+        const locationDisplay = document.getElementById('about-location-display');
+        if (locationDisplay && aboutData.location) {
+          locationDisplay.textContent = aboutData.location;
+        }
+        
+        console.log('About screen updated successfully');
+      } catch (error) {
+        console.error('Error updating about section:', error);
+      }
+    }
+
+    function updateArticles(newArticles) {
+      // Always refresh from localStorage to get latest data
+      articles = getArticles();
+      console.log('Articles refreshed from localStorage:', articles);
+      
+      // Refresh the current research cards if on home screen
+      const homeScreen = document.getElementById('home-screen');
+      if (homeScreen && homeScreen.classList.contains('active')) {
+        refreshResearchCards();
+      }
+      // Update category cards
+      loadCategoryCards();
+    }
+
+    function refreshResearchCards() {
+      // Get fresh data from localStorage
+      const currentArticles = getArticles();
+      const appConfig = getAppConfig();
+      const cardContainer = document.getElementById('research-cards');
+      if (!cardContainer) return;
+
+      if (currentArticles.length === 0) {
+        cardContainer.innerHTML = '<div class="text-center py-8 text-slate-500">No articles available</div>';
+        return;
+      }
+
+      const primaryColor = appConfig.primary_color || '#0D7377';
+
+      cardContainer.innerHTML = currentArticles.slice(0, 5).map((article, index) => `
+        <div class="research-card bg-white rounded-2xl p-5 shadow-sm border border-slate-100 transition-all duration-300">
+          <div class="flex items-start justify-between mb-3">
+            <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-medium rounded-full">${article.category}</span>
+            <button class="text-slate-400 hover:text-0D7377 transition-colors">
+              <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+          </div>
+          <h4 class="font-semibold text-slate-800 mb-2 leading-snug">${article.title}</h4>
+          <p class="text-slate-500 text-sm mb-3 line-clamp-2">${article.description}</p>
+          <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+            <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>${article.authors}</span>
+            <span class="text-slate-300">•</span>
+            <span>${article.institution}</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400 mb-4">
+            <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 9v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9M9 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2H9z" />
+            </svg>
+            <span>Published: ${article.publicationDate || 'N/A'}</span>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2" style="background-color: ${primaryColor};" onclick="handlePdfAction(${index})">
+              <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+              </svg>
+              ${article.pdfFile ? 'View PDF' : 'View'}
+            </button>
+            <button onclick="openUnderstanding(${index})" class="bg-slate-100 text-slate-600 py-2.5 px-4 rounded-xl text-sm font-medium hover:bg-slate-200 transition-colors flex items-center gap-2">
+              <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              Understand
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handlePdfAction(articleIndex) {
+      const article = articles[articleIndex];
+      if (article.pdfFile) {
+        if (typeof article.pdfFile === 'string' && article.pdfFile.startsWith('data:')) {
+          // PDF is Base64 encoded
+          viewOrDownloadPdf(article.pdfFile, article.pdfName);
+        }
+      } else {
+        alert('PDF not available for this article');
+      }
+    }
+
+    function viewOrDownloadPdf(pdfDataUrl, fileName) {
+      const actions = confirm(`${fileName}\n\nOK to view, Cancel to download`);
+      
+      if (actions) {
+        // Open in new tab for viewing
+        window.open(pdfDataUrl, '_blank');
+      } else {
+        // Download
+        const link = document.createElement('a');
+        link.href = pdfDataUrl;
+        link.download = fileName || 'document.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    let currentUnderstandingArticleIndex = null;
+    let understandingMaterials = JSON.parse(localStorage.getItem('muk_understanding')) || {};
+
+    function openUnderstanding(articleIndex) {
+      currentUnderstandingArticleIndex = articleIndex;
+      const article = articles[articleIndex];
+      
+      // Hide other screens
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      
+      // Show understanding screen
+      document.getElementById('understanding-screen').classList.add('active');
+      
+      // Populate content
+      const contentDiv = document.getElementById('understanding-content');
+      const articlesID = article.id;
+      const materials = understandingMaterials[articlesID] || { summary: '', materials: [] };
+      
+      contentDiv.innerHTML = `
+        <div class="mb-4">
+          <h3 class="font-semibold text-slate-800 mb-2">${article.title}</h3>
+          <p class="text-slate-600 text-sm mb-4">${article.description}</p>
+          <div class="bg-slate-50 rounded-lg p-4 mb-4">
+            <h4 class="font-medium text-slate-700 mb-2">Summary</h4>
+            <p class="text-slate-600 text-sm">${materials.summary || 'No summary provided yet. Upload learning materials to help understand this research.'}</p>
+          </div>
+        </div>
+      `;
+      
+      // Populate materials
+      const materialsDiv = document.getElementById('understanding-pdfs');
+      if (materials.materials && materials.materials.length > 0) {
+        materialsDiv.innerHTML = `
+          <h3 class="font-semibold text-slate-800 text-sm mb-3">Learning Materials</h3>
+          ${materials.materials.map((mat, idx) => `
+            <div class="bg-white rounded-lg p-3 shadow-sm border border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-3 flex-1">
+                <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#0D7377" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <div class="min-w-0">
+                  <p class="font-medium text-slate-800 text-sm truncate">${mat.name}</p>
+                  <p class="text-slate-400 text-xs">${mat.description || 'Learning material'}</p>
+                </div>
+              </div>
+              <button onclick="downloadUnderstandingMaterial(${articlesID}, ${idx})" class="text-teal-600 hover:text-teal-700 font-medium text-sm">Download</button>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        materialsDiv.innerHTML = '<p class="text-slate-500 text-sm">No learning materials available for this research yet.</p>';
+      }
+    }
+
+    function closeUnderstanding() {
+      document.getElementById('understanding-screen').classList.remove('active');
+      // Return to home screen
+      document.getElementById('home-screen').classList.add('active');
+    }
+
+    function downloadUnderstandingMaterial(articleId, materialIndex) {
+      const materials = understandingMaterials[articleId];
+      if (materials && materials.materials[materialIndex]) {
+        const mat = materials.materials[materialIndex];
+        if (mat.file && mat.file.startsWith('data:')) {
+          const link = document.createElement('a');
+          link.href = mat.file;
+          link.download = mat.name || 'learning-material.pdf';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      }
+    }
+
+    let articles = JSON.parse(localStorage.getItem('muk_articles')) || [];
+    let archivedArticles = JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+    
+    // Load initial data
+    syncAllData();
+    
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw-mobile.js', { scope: '/' }).then(reg => {
+        console.log('Mobile app service worker registered');
+      }).catch(err => {
+        console.log('Mobile app service worker registration failed:', err);
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c0d7ee3841688ba',t:'MTc2ODkwMDgyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

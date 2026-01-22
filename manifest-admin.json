@@ -1,0 +1,75 @@
+{
+  "name": "MUK-BIOMEDSSA Admin Dashboard",
+  "short_name": "MUK Admin",
+  "description": "Admin dashboard for managing biomedical research articles and app configuration",
+  "start_url": "admin-app.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#0D7377",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230D7377' width='192' height='192'/><text x='50%' y='50%' font-size='100' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>AD</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%230D7377' width='512' height='512'/><text x='50%' y='50%' font-size='300' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>AD</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "business"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%23f8fafc' width='540' height='720'/><rect fill='%230D7377' width='540' height='80'/><text x='20' y='50' font-size='28' font-weight='bold' fill='white'>MUK Admin</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add Article",
+      "short_name": "New Article",
+      "description": "Create a new research article",
+      "url": "admin-app.html?view=new-article",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%230D7377' width='96' height='96' rx='20'/><line x1='48' y1='24' x2='48' y2='72' stroke='white' stroke-width='8'/><line x1='24' y1='48' x2='72' y2='48' stroke='white' stroke-width='8'/></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Manage Articles",
+      "short_name": "Articles",
+      "description": "View and edit articles",
+      "url": "admin-app.html?view=articles",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%230D7377' width='96' height='96' rx='20'/><rect x='20' y='24' width='56' height='48' rx='4' fill='white'/><line x1='28' y1='40' x2='68' y2='40' stroke='%230D7377' stroke-width='2'/><line x1='28' y1='52' x2='68' y2='52' stroke='%230D7377' stroke-width='2'/></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "short_name": "Categories",
+      "description": "Manage research categories",
+      "url": "admin-app.html?view=categories",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%230D7377' width='96' height='96' rx='20'/><rect x='20' y='24' width='20' height='20' rx='3' fill='white'/><rect x='48' y='24' width='20' height='20' rx='3' fill='white'/><rect x='20' y='52' width='20' height='20' rx='3' fill='white'/><rect x='48' y='52' width='20' height='20' rx='3' fill='white'/></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

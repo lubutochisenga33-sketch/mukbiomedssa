@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D7377">
+  <meta name="description" content="Admin dashboard for managing biomedical research articles and app configuration">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MUK Admin">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest-admin.json">
+  <title>MUK-BIOMEDSSA Admin App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .nav-item.active {
+      background-color: #0D7377;
+      color: white;
+    }
+    .nav-item {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .nav-item:hover {
+      background-color: #f0f9ff;
+    }
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+    }
+    .article-card {
+      transition: all 0.2s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(13, 115, 119, 0.15);
+    }
+    .btn-primary {
+      background-color: #0D7377;
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #084d4f;
+    }
+    input[type="file"]::-webkit-file-upload-button {
+      background-color: #0D7377;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .file-preview {
+      background-color: #f0fdf4;
+      border: 2px dashed #0D7377;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .auth-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0D7377 0%, #084d4f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .auth-box {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .auth-tab {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      color: #64748b;
+    }
+    .auth-tab.active {
+      color: #0D7377;
+      border-bottom-color: #0D7377;
+      margin-bottom: -2px;
+    }
+    .auth-form {
+      display: none;
+    }
+    .auth-form.active {
+      display: block;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .auth-input:focus {
+      outline: none;
+      border-color: #0D7377;
+      box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.1);
+    }
+    .auth-error {
+      color: #ef4444;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background-color: #fee2e2;
+      border-radius: 0.375rem;
+      display: none;
+    }
+    .auth-error.show {
+      display: block;
+    }
+    .auth-success {
+      color: #059669;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background-color: #d1fae5;
+      border-radius: 0.375rem;
+      display: none;
+    }
+    .auth-success.show {
+      display: block;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0D7377;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-full bg-slate-50" id="app-body">
+
+  <!-- Dashboard Screen -->
+  <div id="dashboard-screen" class="app-wrapper h-full w-full flex flex-col overflow-hidden" style="max-width: 1200px; margin: 0 auto;">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-teal-700 to-teal-800 text-white px-6 py-4 flex items-center justify-between shadow-lg">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-2xl">MUK-BIOMEDSSA Admin</h1>
+          <p class="text-teal-100 text-sm">Content & Layout Management</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg">
+          <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+          <span class="text-sm">Live Sync</span>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 px-3 py-2 rounded-lg">
+          <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <span id="admin-name" class="text-sm">Admin</span>
+        </div>
+        <button onclick="handleLogout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-hidden flex">
+      <!-- Sidebar Navigation -->
+      <nav class="w-56 bg-white border-r border-slate-200 p-4 overflow-y-auto">
+        <div class="space-y-2">
+          <button class="nav-item active w-full text-left px-4 py-3 rounded-lg font-medium" data-screen="articles">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <span>Articles</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="new-article">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>New Article</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="layout">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+              </svg>
+              <span>UI & Layout</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="settings">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24" />
+              </svg>
+              <span>Settings</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="categories">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+              <span>Categories</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="archived-articles">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7.1c-1.71 0-3.1-1.39-3.1-3.1z" />
+                <path d="M8 11.25h8v1.5H8z" />
+              </svg>
+              <span>Archived Articles</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="archive">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 8v13H3V8" />
+                <path d="M1 3h22v5H1z" />
+                <path d="M10 12h4" />
+              </svg>
+              <span>Archive Text</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="about">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              <span>About Section</span>
+            </div>
+          </button>
+          <button class="nav-item w-full text-left px-4 py-3 rounded-lg font-medium text-slate-600" data-screen="understanding">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>Understanding</span>
+            </div>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Content Area -->
+      <div class="flex-1 overflow-auto">
+        <!-- Articles Management Screen -->
+        <div id="articles-screen" class="screen active p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Articles Management</h2>
+            <p class="text-slate-600">View, edit, and manage all research articles</p>
+          </div>
+
+          <!-- Search and Filter -->
+          <div class="flex gap-4 mb-6">
+            <div class="flex-1 relative">
+              <svg class="absolute left-3 top-3 text-slate-400" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+              <input type="text" placeholder="Search articles..." id="article-search" class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <button class="btn-primary px-6 py-2 rounded-lg font-medium" onclick="showScreen('new-article')">
+              <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>New Article</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Articles List -->
+          <div id="articles-list" class="space-y-4">
+            <!-- Articles will be loaded here -->
+          </div>
+        </div>
+
+        <!-- New Article Screen -->
+        <div id="new-article-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Create New Article</h2>
+            <p class="text-slate-600">Add a new research article with PDF attachment</p>
+          </div>
+
+          <form id="article-form" class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-6">
+            <!-- Title -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Article Title *</label>
+              <input type="text" id="article-title" placeholder="Enter article title" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Category *</label>
+              <select id="article-category" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+                <option value="">Select a category</option>
+                <option value="Oncology">Oncology</option>
+                <option value="Immunology">Immunology</option>
+                <option value="Molecular Biology">Molecular Biology</option>
+                <option value="Virology">Virology</option>
+                <option value="Parasitology">Parasitology</option>
+                <option value="Clinical Research">Clinical Research</option>
+                <option value="Pharmacology">Pharmacology</option>
+                <option value="Public Health">Public Health</option>
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Description *</label>
+              <textarea id="article-description" placeholder="Enter article description" rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required></textarea>
+            </div>
+
+            <!-- Authors -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Authors *</label>
+              <input type="text" id="article-authors" placeholder="e.g., Dr. John Smith et al." class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+            </div>
+
+            <!-- Institution -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Institution/University *</label>
+              <input type="text" id="article-institution" placeholder="e.g., Harvard Medical School, USA" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+            </div>
+
+            <!-- Publication Date -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Publication Date *</label>
+              <input type="date" id="article-date" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" required>
+            </div>
+
+            <!-- PDF Upload -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">PDF File *</label>
+              <div class="file-preview" id="pdf-preview">
+                <input type="file" id="article-pdf" accept=".pdf" class="w-full">
+                <p class="text-sm text-slate-600 mt-2">Drag and drop your PDF here or click to browse</p>
+                <p id="pdf-name" class="text-sm font-medium text-teal-700 mt-2"></p>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 pt-6 border-t border-slate-200">
+              <button type="submit" class="btn-primary px-8 py-2 rounded-lg font-medium">
+                <div class="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Publish Article</span>
+                </div>
+              </button>
+              <button type="button" onclick="showScreen('articles')" class="px-8 py-2 rounded-lg font-medium bg-slate-200 text-slate-700 hover:bg-slate-300">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Layout & UI Screen -->
+        <div id="layout-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">UI & Layout Customization</h2>
+            <p class="text-slate-600">Customize the appearance and content of the mobile app</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <!-- Text Content Editor -->
+            <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-4">
+              <h3 class="font-bold text-lg text-slate-800 mb-4">Text Content</h3>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">App Title</label>
+                <input type="text" id="layout-app-title" placeholder="MUK-BIOMEDSSA" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" onchange="updateLayoutPreview()">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Welcome Message</label>
+                <input type="text" id="layout-welcome-text" placeholder="Welcome message" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" onchange="updateLayoutPreview()">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Header Subtitle</label>
+                <input type="text" id="layout-header-subtitle" placeholder="Research App" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" onchange="updateLayoutPreview()">
+              </div>
+            </div>
+
+            <!-- Color Theme Editor -->
+            <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-4">
+              <h3 class="font-bold text-lg text-slate-800 mb-4">Colors & Theme</h3>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Primary Color</label>
+                <div class="flex gap-2">
+                  <input type="color" id="layout-primary-color" value="#0D7377" class="h-10 w-20 rounded cursor-pointer" onchange="updateLayoutPreview()">
+                  <input type="text" id="layout-primary-color-text" value="#0D7377" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono text-sm" onchange="updateLayoutPreview()">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Secondary Color</label>
+                <div class="flex gap-2">
+                  <input type="color" id="layout-secondary-color" value="#f8fafc" class="h-10 w-20 rounded cursor-pointer" onchange="updateLayoutPreview()">
+                  <input type="text" id="layout-secondary-color-text" value="#f8fafc" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono text-sm" onchange="updateLayoutPreview()">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Accent Color</label>
+                <div class="flex gap-2">
+                  <input type="color" id="layout-accent-color" value="#16a34a" class="h-10 w-20 rounded cursor-pointer" onchange="updateLayoutPreview()">
+                  <input type="text" id="layout-accent-color-text" value="#16a34a" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono text-sm" onchange="updateLayoutPreview()">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview -->
+          <div class="mt-6 bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+            <h3 class="font-bold text-lg text-slate-800 mb-4">Preview</h3>
+            <div class="border border-slate-300 rounded-lg overflow-hidden" style="max-width: 430px;">
+              <div id="layout-preview-header" class="bg-gradient-to-r from-teal-600 to-teal-700 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                  <h1 class="font-bold text-lg">MUK-BIOMEDSSA</h1>
+                  <p class="text-teal-100 text-xs">Research App</p>
+                </div>
+              </div>
+              <div class="p-5 bg-slate-50">
+                <p class="text-sm text-slate-600">Stay Updated with the Latest Biomedical Research Discoveries</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save Button -->
+          <div class="flex gap-4 pt-6">
+            <button onclick="saveLayout()" class="btn-primary px-8 py-2 rounded-lg font-medium">
+              <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Save Changes</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Settings</h2>
+            <p class="text-slate-600">Configure admin settings and app behavior</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <!-- App Settings -->
+            <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-4">
+              <h3 class="font-bold text-lg text-slate-800 mb-4">App Configuration</h3>
+
+              <label class="flex items-center gap-3">
+                <input type="checkbox" id="settings-live-sync" checked class="w-5 h-5 rounded cursor-pointer" style="accent-color: #0D7377;">
+                <span class="text-slate-700">Enable Live Sync</span>
+              </label>
+
+              <label class="flex items-center gap-3">
+                <input type="checkbox" id="settings-notifications" checked class="w-5 h-5 rounded cursor-pointer" style="accent-color: #0D7377;">
+                <span class="text-slate-700">Enable Notifications</span>
+              </label>
+
+              <label class="flex items-center gap-3">
+                <input type="checkbox" id="settings-auto-publish" class="w-5 h-5 rounded cursor-pointer" style="accent-color: #0D7377;">
+                <span class="text-slate-700">Auto-publish New Articles</span>
+              </label>
+            </div>
+
+            <!-- System Information -->
+            <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+              <h3 class="font-bold text-lg text-slate-800 mb-4">System Information</h3>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Total Articles:</span>
+                  <span class="font-medium" id="settings-total-articles">0</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Total Categories:</span>
+                  <span class="font-medium">8</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Last Sync:</span>
+                  <span class="font-medium" id="settings-last-sync">Just now</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Storage Used:</span>
+                  <span class="font-medium" id="settings-storage">Calculating...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save Button -->
+          <div class="flex gap-4 pt-6">
+            <button onclick="saveSettings()" class="btn-primary px-8 py-2 rounded-lg font-medium">
+              <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Save Settings</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories Screen -->
+        <div id="categories-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Categories Management</h2>
+            <p class="text-slate-600">Edit research categories displayed in the mobile app</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6" id="categories-grid">
+            <!-- Categories will be loaded here -->
+          </div>
+
+          <div class="flex gap-4 pt-6">
+            <button onclick="saveCategories()" class="btn-primary px-8 py-2 rounded-lg font-medium">
+              <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Save Categories</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Archived Articles Screen -->
+        <div id="archived-articles-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Archived Articles</h2>
+            <p class="text-slate-600">View and manage archived articles</p>
+          </div>
+
+          <div id="archived-articles-list" class="space-y-4">
+            <!-- Archived articles will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Archive Text Screen -->
+        <div id="archive-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Archive Section</h2>
+            <p class="text-slate-600">Edit the text and settings for the Archive section</p>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-6 max-w-2xl">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Archive Title</label>
+              <input type="text" id="archive-title" placeholder="Research Archive" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Archive Subtitle</label>
+              <input type="text" id="archive-subtitle" placeholder="Browse all published research" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Search Placeholder</label>
+              <input type="text" id="archive-search-placeholder" placeholder="Search articles..." class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Show Search Bar</label>
+              <label class="flex items-center gap-3">
+                <input type="checkbox" id="archive-show-search" checked class="w-5 h-5 rounded cursor-pointer" style="accent-color: #0D7377;">
+                <span class="text-slate-700">Enable search functionality</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Show Filter Buttons</label>
+              <label class="flex items-center gap-3">
+                <input type="checkbox" id="archive-show-filters" checked class="w-5 h-5 rounded cursor-pointer" style="accent-color: #0D7377;">
+                <span class="text-slate-700">Display category filters</span>
+              </label>
+            </div>
+
+            <div class="flex gap-4 pt-6 border-t border-slate-200">
+              <button onclick="saveArchive()" class="btn-primary px-8 py-2 rounded-lg font-medium">
+                <div class="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Save Archive Settings</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Section Screen -->
+        <div id="about-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">About Section</h2>
+            <p class="text-slate-600">Edit the About page content in the mobile app</p>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">About Title</label>
+              <input type="text" id="about-title" placeholder="About" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">About Subtitle</label>
+              <input type="text" id="about-subtitle" placeholder="Learn more about our platform" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Organization Name</label>
+              <input type="text" id="about-org-name" placeholder="MUK-BIOMEDSSA" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Organization Tagline</label>
+              <input type="text" id="about-org-tagline" placeholder="Biomedical Science Students Association" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Mission Statement</label>
+              <textarea id="about-mission" rows="4" placeholder="Enter mission statement" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+              <input type="email" id="about-email" placeholder="mukbiomedssa@gmail.com" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Location/Address</label>
+              <input type="text" id="about-location" placeholder="Mukuba University, Kitwe" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <div class="flex gap-4 pt-6 border-t border-slate-200">
+              <button onclick="saveAbout()" class="btn-primary px-8 py-2 rounded-lg font-medium">
+                <div class="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Save About Section</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Understanding Screen -->
+        <div id="understanding-screen" class="screen p-6">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Understanding Materials</h2>
+            <p class="text-slate-600">Create and manage learning materials for each article</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Article Selection -->
+            <div class="lg:col-span-1">
+              <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 sticky top-6">
+                <h3 class="font-semibold text-slate-800 mb-4">Select Article</h3>
+                <div id="understanding-articles-list" class="space-y-2">
+                  <!-- Articles will be loaded here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Material Editor -->
+            <div class="lg:col-span-2">
+              <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-6">
+                <div id="understanding-editor">
+                  <p class="text-slate-500 text-center py-8">Select an article to add learning materials</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Data Storage
+    let articles = JSON.parse(localStorage.getItem('muk_articles')) || [];
+    let appConfig = JSON.parse(localStorage.getItem('muk_config')) || {
+      app_title: 'MUK-BIOMEDSSA',
+      welcome_message: 'Stay Updated with the Latest Biomedical Research Discoveries',
+      primary_color: '#0D7377',
+      secondary_color: '#f8fafc',
+      accent_color: '#16a34a'
+    };
+
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const screenName = this.dataset.screen;
+        showScreen(screenName);
+        
+        document.querySelectorAll('.nav-item').forEach(i => {
+          i.classList.remove('active');
+          i.classList.add('text-slate-600');
+        });
+        this.classList.add('active');
+        this.classList.remove('text-slate-600');
+      });
+    });
+
+    function showScreen(screenName) {
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      document.getElementById(screenName + '-screen').classList.add('active');
+      
+      // Load data when switching screens
+      if (screenName === 'articles') {
+        displayArticles();
+      } else if (screenName === 'spotlight') {
+        loadSpotlightOptions();
+      } else if (screenName === 'layout') {
+        loadLayoutSettings();
+      } else if (screenName === 'settings') {
+        loadSettings();
+      } else if (screenName === 'categories') {
+        loadCategories();
+      } else if (screenName === 'archived-articles') {
+        loadArchivedArticles();
+      } else if (screenName === 'archive') {
+        loadArchive();
+      } else if (screenName === 'about') {
+        loadAbout();
+      } else if (screenName === 'understanding') {
+        loadUnderstandingArticles();
+      }
+    }
+
+    // Display Articles on Screen
+    function displayArticles() {
+      const articlesList = document.getElementById('articles-list');
+      const searchTerm = document.getElementById('article-search').value.toLowerCase();
+      
+      if (articles.length === 0) {
+        articlesList.innerHTML = '<div class="text-center py-12"><p class="text-slate-500">No articles yet. <a href="#" class="text-teal-600 font-medium" onclick="showScreen(\'new-article\')">Create one</a></p></div>';
+        return;
+      }
+
+      const filtered = articles.filter(article => 
+        article.title.toLowerCase().includes(searchTerm) ||
+        article.category.toLowerCase().includes(searchTerm)
+      );
+
+      articlesList.innerHTML = filtered.map((article, index) => `
+        <div class="article-card bg-white rounded-lg shadow-sm border border-slate-200 p-4 flex items-center justify-between">
+          <div class="flex-1">
+            <h3 class="font-semibold text-slate-800">${article.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${article.authors} • ${article.institution}</p>
+            <p class="text-xs text-slate-400 mt-1">Published: ${article.publicationDate || 'N/A'}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="px-2 py-1 bg-teal-50 text-teal-700 text-xs font-medium rounded-full">${article.category}</span>
+              ${article.pdfFile ? '<span class="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-full">✓ PDF</span>' : ''}
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="viewArticle(${index})" class="p-2 hover:bg-slate-100 rounded-lg" title="View">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <button onclick="editArticle(${index})" class="p-2 hover:bg-slate-100 rounded-lg" title="Edit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+              </svg>
+            </button>
+            <button onclick="archiveArticle(${index})" class="p-2 hover:bg-amber-100 rounded-lg text-amber-600" title="Archive">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 8v13H3V8" />
+                <path d="M1 3h22v5H1z" />
+                <path d="M10 12h4" />
+              </svg>
+            </button>
+            <button onclick="deleteArticle(${index})" class="p-2 hover:bg-red-100 rounded-lg text-red-600" title="Delete">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewArticle(index) {
+      const article = articles[index];
+      alert(`Title: ${article.title}\nCategory: ${article.category}\nPublished: ${article.publicationDate || 'N/A'}\nAuthors: ${article.authors}\nInstitution: ${article.institution}\n\nDescription:\n${article.description}`);
+    }
+
+    function editArticle(index) {
+      const article = articles[index];
+      document.getElementById('article-title').value = article.title;
+      document.getElementById('article-category').value = article.category;
+      document.getElementById('article-description').value = article.description;
+      document.getElementById('article-authors').value = article.authors;
+      document.getElementById('article-institution').value = article.institution;
+      document.getElementById('article-date').value = article.publicationDate || '';
+      document.getElementById('pdf-name').textContent = article.pdfName || 'PDF loaded';
+      
+      showScreen('new-article');
+      
+      // Mark for update
+      document.getElementById('article-form').dataset.editIndex = index;
+    }
+
+    function deleteArticle(index) {
+      if (confirm('Are you sure you want to delete this article?')) {
+        articles.splice(index, 1);
+        saveArticles();
+        displayArticles();
+        broadcastToMobileApp('articlesUpdated', articles);
+      }
+    }
+
+    function archiveArticle(index) {
+      if (confirm('Archive this article? It will be removed from the home page and moved to the archive.')) {
+        const article = articles[index];
+        
+        // Get archived articles
+        let archived = JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+        
+        // Add article to archive with archive date
+        article.archivedDate = new Date().toISOString();
+        archived.push(article);
+        
+        // Save archived articles
+        localStorage.setItem('muk_archived_articles', JSON.stringify(archived));
+        
+        // Remove from active articles
+        articles.splice(index, 1);
+        saveArticles();
+        displayArticles();
+        loadArchivedArticles();
+        
+        broadcastToMobileApp('articlesUpdated', articles);
+        broadcastToMobileApp('archivedArticlesUpdated', archived);
+        alert('Article archived successfully!');
+      }
+    }
+
+    function loadArchivedArticles() {
+      const archivedList = document.getElementById('archived-articles-list');
+      let archived = JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+      
+      if (archived.length === 0) {
+        archivedList.innerHTML = '<div class="text-center py-12"><p class="text-slate-500">No archived articles yet</p></div>';
+        return;
+      }
+
+      archivedList.innerHTML = archived.map((article, index) => `
+        <div class="article-card bg-white rounded-lg shadow-sm border border-slate-200 p-4 flex items-center justify-between">
+          <div class="flex-1">
+            <h3 class="font-semibold text-slate-800">${article.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${article.authors} • ${article.institution}</p>
+            <p class="text-xs text-slate-400 mt-1">Published: ${article.publicationDate || 'N/A'} | Archived: ${new Date(article.archivedDate).toLocaleDateString()}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="px-2 py-1 bg-teal-50 text-teal-700 text-xs font-medium rounded-full">${article.category}</span>
+              ${article.pdfFile ? '<span class="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-full">✓ PDF</span>' : ''}
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="restoreArchivedArticle(${index})" class="p-2 hover:bg-green-100 rounded-lg text-green-600" title="Restore">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                <path d="M3 21v-5h5" />
+              </svg>
+            </button>
+            <button onclick="deleteArchivedArticle(${index})" class="p-2 hover:bg-red-100 rounded-lg text-red-600" title="Delete">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function restoreArchivedArticle(index) {
+      if (confirm('Restore this article to the home page?')) {
+        let archived = JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+        const article = archived[index];
+        
+        // Remove archive date
+        delete article.archivedDate;
+        
+        // Add back to active articles
+        articles.push(article);
+        
+        // Remove from archived
+        archived.splice(index, 1);
+        localStorage.setItem('muk_archived_articles', JSON.stringify(archived));
+        
+        displayArticles();
+        loadArchivedArticles();
+        
+        alert('Article restored successfully!');
+      }
+    }
+
+    function deleteArchivedArticle(index) {
+      if (confirm('Permanently delete this archived article?')) {
+        let archived = JSON.parse(localStorage.getItem('muk_archived_articles')) || [];
+        archived.splice(index, 1);
+        localStorage.setItem('muk_archived_articles', JSON.stringify(archived));
+        loadArchivedArticles();
+        alert('Archived article deleted!');
+      }
+    }
+
+    // New Article Form
+    const articleFormElement = document.getElementById('article-form');
+    
+    const addArticleFromPHP = function(e) {
+        console.log('Form submit triggered');
+        e.preventDefault();
+        
+        const title = document.getElementById('article-title').value;
+        const category = document.getElementById('article-category').value;
+        const description = document.getElementById('article-description').value;
+        const authors = document.getElementById('article-authors').value;
+        const institution = document.getElementById('article-institution').value;
+        const publicationDate = document.getElementById('article-date').value;
+        const pdfFile = document.getElementById('article-pdf').files[0];
+
+        console.log('Form data:', {title, category, description, authors, institution, publicationDate, pdfFile: pdfFile ? pdfFile.name : 'none'});
+
+        if (!title || !category || !description || !authors || !institution || !publicationDate) {
+          alert('Please fill in all required fields');
+          return;
+        }
+
+        if (!pdfFile && !this.dataset.editIndex) {
+          alert('Please upload a PDF file');
+          return;
+        }
+
+        const editIndex = this.dataset.editIndex;
+        
+        // Handle PDF upload
+        if (pdfFile) {
+          console.log('Reading PDF file:', pdfFile.name);
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            console.log('PDF loaded, size:', event.target.result.length);
+            const pdfBase64 = event.target.result;
+            
+            const article = {
+              id: editIndex !== undefined ? articles[editIndex].id : Date.now(),
+              title,
+              category,
+              description,
+              authors,
+              institution,
+              publicationDate,
+              pdfName: pdfFile.name,
+              pdfFile: pdfBase64,
+              createdAt: editIndex !== undefined ? articles[editIndex].createdAt : new Date().toISOString()
+            };
+
+            if (editIndex !== undefined) {
+              articles[editIndex] = article;
+            } else {
+              articles.push(article);
+            }
+
+            saveArticles();
+            
+            // Auto-assign article to category
+            let categoryData = JSON.parse(localStorage.getItem('muk_categories')) || {};
+            if (!categoryData[category]) {
+              categoryData[category] = { count: 0, articles: [] };
+            }
+            if (!categoryData[category].articles.includes(article.id)) {
+              categoryData[category].articles.push(article.id);
+              categoryData[category].count = (categoryData[category].count || 0) + 1;
+            }
+            localStorage.setItem('muk_categories', JSON.stringify(categoryData));
+            
+            document.getElementById('article-form').reset();
+            delete document.getElementById('article-form').dataset.editIndex;
+            document.getElementById('pdf-name').textContent = '';
+            
+            showScreen('articles');
+            broadcastToMobileApp('articlesUpdated', articles);
+            broadcastToMobileApp('categoriesUpdated', categoryData);
+            alert('Article ' + (editIndex !== undefined ? 'updated' : 'created') + ' successfully and added to ' + category + ' category!');
+          };
+          reader.onerror = function(error) {
+            console.error('Error reading PDF:', error);
+            alert('Error reading PDF file. Please try again.');
+          };
+          reader.readAsDataURL(pdfFile);
+        } else {
+          console.log('No PDF file, updating existing article');
+          const article = articles[editIndex];
+          article.title = title;
+          article.category = category;
+          article.description = description;
+          article.authors = authors;
+          article.institution = institution;
+          article.publicationDate = publicationDate;
+
+          saveArticles();
+          
+          // Auto-assign article to category for edit
+          let categoryData = JSON.parse(localStorage.getItem('muk_categories')) || {};
+          if (!categoryData[category]) {
+            categoryData[category] = { count: 0, articles: [] };
+          }
+          if (!categoryData[category].articles.includes(article.id)) {
+            categoryData[category].articles.push(article.id);
+            categoryData[category].count = (categoryData[category].count || 0) + 1;
+          }
+          localStorage.setItem('muk_categories', JSON.stringify(categoryData));
+          
+          document.getElementById('article-form').reset();
+          delete document.getElementById('article-form').dataset.editIndex;
+          document.getElementById('pdf-name').textContent = '';
+          
+          showScreen('articles');
+          broadcastToMobileApp('articlesUpdated', articles);
+          broadcastToMobileApp('categoriesUpdated', categoryData);
+          alert('Article updated successfully and added to ' + category + ' category!');
+        }
+      };
+    
+    if (articleFormElement) {
+      console.log('Article form found, attaching submit handler');
+      articleFormElement.addEventListener('submit', addArticleFromPHP);
+    } else {
+      console.error('Article form not found');
+    }
+
+    // PDF File Handling
+    const pdfInput = document.getElementById('article-pdf');
+    if (pdfInput) {
+      pdfInput.addEventListener('change', function(e) {
+        if (e.target.files[0]) {
+          const file = e.target.files[0];
+          const sizeInMB = (file.size / 1024 / 1024).toFixed(2);
+          document.getElementById('pdf-name').textContent = '✓ ' + file.name + ' (' + sizeInMB + ' MB)';
+        }
+      });
+    }
+
+    // Layout Functions
+    function loadLayoutSettings() {
+      document.getElementById('layout-app-title').value = appConfig.app_title;
+      document.getElementById('layout-welcome-text').value = appConfig.welcome_message;
+      document.getElementById('layout-primary-color').value = appConfig.primary_color;
+      document.getElementById('layout-primary-color-text').value = appConfig.primary_color;
+      document.getElementById('layout-secondary-color').value = appConfig.secondary_color;
+      document.getElementById('layout-secondary-color-text').value = appConfig.secondary_color;
+      document.getElementById('layout-accent-color').value = appConfig.accent_color;
+      document.getElementById('layout-accent-color-text').value = appConfig.accent_color;
+      updateLayoutPreview();
+    }
+
+    function updateLayoutPreview() {
+      const primaryColor = document.getElementById('layout-primary-color').value;
+      const title = document.getElementById('layout-app-title').value;
+      
+      document.getElementById('layout-preview-header').style.background = `linear-gradient(to right, ${primaryColor}, ${primaryColor}dd)`;
+      document.getElementById('layout-preview-header').querySelector('h1').textContent = title;
+    }
+
+    document.getElementById('layout-primary-color').addEventListener('input', function() {
+      document.getElementById('layout-primary-color-text').value = this.value;
+      updateLayoutPreview();
+    });
+
+    document.getElementById('layout-primary-color-text').addEventListener('input', function() {
+      if (/^#[0-9A-F]{6}$/i.test(this.value)) {
+        document.getElementById('layout-primary-color').value = this.value;
+        updateLayoutPreview();
+      }
+    });
+
+    function saveLayout() {
+      appConfig = {
+        app_title: document.getElementById('layout-app-title').value,
+        welcome_message: document.getElementById('layout-welcome-text').value,
+        primary_color: document.getElementById('layout-primary-color').value,
+        secondary_color: document.getElementById('layout-secondary-color').value,
+        accent_color: document.getElementById('layout-accent-color').value
+      };
+
+      localStorage.setItem('muk_config', JSON.stringify(appConfig));
+      broadcastToMobileApp('layoutUpdated', appConfig);
+      alert('Layout settings saved successfully!');
+    }
+
+    // Settings Functions
+    function loadSettings() {
+      document.getElementById('settings-live-sync').checked = localStorage.getItem('muk_live_sync') !== 'false';
+      document.getElementById('settings-notifications').checked = localStorage.getItem('muk_notifications') !== 'false';
+      document.getElementById('settings-auto-publish').checked = localStorage.getItem('muk_auto_publish') === 'true';
+      document.getElementById('settings-total-articles').textContent = articles.length;
+      document.getElementById('settings-last-sync').textContent = localStorage.getItem('muk_last_sync') || 'Just now';
+      
+      const totalSize = articles.reduce((sum, a) => sum + (a.pdfFile ? 5 : 0), 0);
+      document.getElementById('settings-storage').textContent = totalSize + ' MB';
+    }
+
+    function saveSettings() {
+      localStorage.setItem('muk_live_sync', document.getElementById('settings-live-sync').checked);
+      localStorage.setItem('muk_notifications', document.getElementById('settings-notifications').checked);
+      localStorage.setItem('muk_auto_publish', document.getElementById('settings-auto-publish').checked);
+      alert('Settings saved successfully!');
+    }
+
+    // Categories Functions
+    function loadCategories() {
+      const categoryData = JSON.parse(localStorage.getItem('muk_categories')) || {};
+      const categoryNames = ['Oncology', 'Immunology', 'Molecular Biology', 'Virology', 'Parasitology', 'Clinical Research', 'Pharmacology', 'Public Health'];
+      
+      // Initialize categories with articles array if not exists
+      categoryNames.forEach(name => {
+        if (!categoryData[name]) {
+          categoryData[name] = { count: 0, articles: [] };
+        }
+      });
+
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = Object.entries(categoryData).map(([name, data]) => {
+        const count = data.articles ? data.articles.length : (data.count || 0);
+        const articlesList = data.articles ? data.articles.map(id => {
+          const article = articles.find(a => a.id === id);
+          return article ? article.title : 'Unknown';
+        }).join(', ') : '';
+        
+        return `
+        <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-medium text-slate-800">${name}</h3>
+            <span class="px-2 py-1 bg-teal-100 text-teal-700 text-sm font-medium rounded">${count}</span>
+          </div>
+          <div class="text-xs text-slate-600 mb-3">
+            <p class="font-semibold mb-2">Articles in this category:</p>
+            ${articlesList ? `<p class="text-slate-700">${articlesList}</p>` : '<p class="text-slate-400 italic">No articles yet</p>'}
+          </div>
+        </div>
+      `}).join('');
+      
+      // Save the initialized categories
+      localStorage.setItem('muk_categories', JSON.stringify(categoryData));
+    }
+
+    function saveCategories() {
+      alert('Categories are automatically updated when you add articles. Each article is automatically assigned to its selected category.');
+      loadCategories();
+    }
+
+    // Archive Functions
+    function loadArchive() {
+      const archiveSettings = JSON.parse(localStorage.getItem('muk_archive')) || {
+        title: 'Research Archive',
+        subtitle: 'Browse all published research',
+        searchPlaceholder: 'Search articles...',
+        showSearch: true,
+        showFilters: true
+      };
+
+      document.getElementById('archive-title').value = archiveSettings.title;
+      document.getElementById('archive-subtitle').value = archiveSettings.subtitle;
+      document.getElementById('archive-search-placeholder').value = archiveSettings.searchPlaceholder;
+      document.getElementById('archive-show-search').checked = archiveSettings.showSearch;
+      document.getElementById('archive-show-filters').checked = archiveSettings.showFilters;
+    }
+
+    function saveArchive() {
+      const archiveSettings = {
+        title: document.getElementById('archive-title').value,
+        subtitle: document.getElementById('archive-subtitle').value,
+        searchPlaceholder: document.getElementById('archive-search-placeholder').value,
+        showSearch: document.getElementById('archive-show-search').checked,
+        showFilters: document.getElementById('archive-show-filters').checked
+      };
+
+      localStorage.setItem('muk_archive', JSON.stringify(archiveSettings));
+      broadcastToMobileApp('archiveUpdated', archiveSettings);
+      alert('Archive settings saved successfully!');
+    }
+
+    // About Functions
+    function loadAbout() {
+      try {
+        const aboutSettings = JSON.parse(localStorage.getItem('muk_about')) || {
+          title: 'About',
+          subtitle: 'Learn more about our platform',
+          orgName: 'MUK-BIOMEDSSA',
+          orgTagline: 'Biomedical Science Students Association',
+          mission: 'To provide biomedical science students with accessible, curated research content that bridges the gap between academic literature and practical understanding, fostering the next generation of healthcare researchers and professionals.',
+          email: 'biomedssa@mak.ac.ug',
+          location: 'Makerere University, Kampala'
+        };
+
+        // Ensure all input fields exist and populate them
+        const titleField = document.getElementById('about-title');
+        const subtitleField = document.getElementById('about-subtitle');
+        const orgNameField = document.getElementById('about-org-name');
+        const orgTaglineField = document.getElementById('about-org-tagline');
+        const missionField = document.getElementById('about-mission');
+        const emailField = document.getElementById('about-email');
+        const locationField = document.getElementById('about-location');
+
+        if (titleField) titleField.value = aboutSettings.title || '';
+        if (subtitleField) subtitleField.value = aboutSettings.subtitle || '';
+        if (orgNameField) orgNameField.value = aboutSettings.orgName || '';
+        if (orgTaglineField) orgTaglineField.value = aboutSettings.orgTagline || '';
+        if (missionField) missionField.value = aboutSettings.mission || '';
+        if (emailField) emailField.value = aboutSettings.email || '';
+        if (locationField) locationField.value = aboutSettings.location || '';
+
+        console.log('About section loaded:', aboutSettings);
+      } catch (error) {
+        console.error('Error loading about section:', error);
+      }
+    }
+
+    function saveAbout() {
+      try {
+        // Get all values from the form
+        const titleValue = document.getElementById('about-title').value.trim();
+        const subtitleValue = document.getElementById('about-subtitle').value.trim();
+        const orgNameValue = document.getElementById('about-org-name').value.trim();
+        const orgTaglineValue = document.getElementById('about-org-tagline').value.trim();
+        const missionValue = document.getElementById('about-mission').value.trim();
+        const emailValue = document.getElementById('about-email').value.trim();
+        const locationValue = document.getElementById('about-location').value.trim();
+
+        // Validate that at least some fields have content
+        if (!titleValue && !subtitleValue && !missionValue) {
+          alert('Please fill in at least the title, subtitle, or mission statement.');
+          return;
+        }
+
+        const aboutSettings = {
+          title: titleValue || 'About',
+          subtitle: subtitleValue || 'Learn more about our platform',
+          orgName: orgNameValue || 'MUK-BIOMEDSSA',
+          orgTagline: orgTaglineValue || 'Biomedical Science Students Association',
+          mission: missionValue || '',
+          email: emailValue || '',
+          location: locationValue || ''
+        };
+
+        localStorage.setItem('muk_about', JSON.stringify(aboutSettings));
+        broadcastToMobileApp('aboutUpdated', aboutSettings);
+        console.log('About section saved:', aboutSettings);
+        alert('About section saved successfully!');
+      } catch (error) {
+        console.error('Error saving about section:', error);
+        alert('Error saving about section. Please try again.');
+      }
+    }
+
+    // Understanding Materials Functions
+    let understandingData = JSON.parse(localStorage.getItem('muk_understanding')) || {};
+    let currentUnderstandingArticle = null;
+
+    function loadUnderstandingArticles() {
+      const list = document.getElementById('understanding-articles-list');
+      
+      if (articles.length === 0) {
+        list.innerHTML = '<p class="text-slate-500 text-sm">No articles available</p>';
+        return;
+      }
+
+      list.innerHTML = articles.map((article, idx) => `
+        <button onclick="editUnderstandingArticle(${article.id})" class="w-full text-left p-3 rounded-lg hover:bg-teal-50 border border-slate-200 hover:border-teal-300 transition-colors" data-article-id="${article.id}">
+          <p class="font-medium text-slate-800 text-sm truncate">${article.title}</p>
+          <p class="text-xs text-slate-500 mt-1">${article.category}</p>
+        </button>
+      `).join('');
+    }
+
+    function editUnderstandingArticle(articleId) {
+      const article = articles.find(a => a.id === articleId);
+      if (!article) return;
+
+      currentUnderstandingArticle = articleId;
+      const materials = understandingData[articleId] || { summary: '', materials: [] };
+
+      const editor = document.getElementById('understanding-editor');
+      editor.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xl font-semibold text-slate-800 mb-2">${article.title}</h3>
+            <p class="text-slate-600 text-sm mb-4">${article.description}</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">Learning Summary</label>
+            <textarea id="understanding-summary" rows="6" placeholder="Write a summary to help students understand this research..." class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">${materials.summary || ''}</textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-3">Learning Materials</label>
+            <div id="materials-list" class="space-y-2 mb-4">
+              ${materials.materials && materials.materials.length > 0 ? materials.materials.map((mat, idx) => `
+                <div class="bg-slate-50 rounded-lg p-3 flex items-center justify-between border border-slate-200">
+                  <div class="flex-1">
+                    <p class="font-medium text-slate-800 text-sm">${mat.name}</p>
+                    <p class="text-xs text-slate-500 mt-1">${mat.description || 'Learning material'}</p>
+                  </div>
+                  <button type="button" onclick="deleteUnderstandingMaterial(${articleId}, ${idx})" class="text-red-600 hover:text-red-700 p-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                  </button>
+                </div>
+              `).join('') : '<p class="text-slate-500 text-sm">No materials added yet</p>'}
+            </div>
+
+            <div class="border-2 dashed border-slate-300 rounded-lg p-6 text-center">
+              <input type="file" id="material-file" accept=".pdf" onchange="handleMaterialFileSelect(event, ${articleId})" class="hidden">
+              <button type="button" onclick="document.getElementById('material-file').click()" class="text-teal-600 hover:text-teal-700 font-medium">
+                <div class="flex items-center justify-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span>Upload PDF Material</span>
+                </div>
+              </button>
+              <p class="text-xs text-slate-500 mt-2">Click to select a PDF file</p>
+            </div>
+
+            <input type="text" id="material-description" placeholder="Brief description of this material" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 mt-4">
+          </div>
+
+          <div class="flex gap-4 pt-6 border-t border-slate-200">
+            <button type="button" onclick="saveUnderstandingMaterials(${articleId})" class="btn-primary px-8 py-2 rounded-lg font-medium">
+              <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Save Materials</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    let tempMaterialFile = null;
+
+    function handleMaterialFileSelect(event, articleId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        tempMaterialFile = {
+          name: file.name,
+          file: e.target.result
+        };
+        alert('File selected: ' + file.name);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveUnderstandingMaterials(articleId) {
+      const summary = document.getElementById('understanding-summary').value;
+      const description = document.getElementById('material-description').value;
+
+      if (!understandingData[articleId]) {
+        understandingData[articleId] = { summary: '', materials: [] };
+      }
+
+      understandingData[articleId].summary = summary;
+
+      if (tempMaterialFile) {
+        understandingData[articleId].materials.push({
+          name: tempMaterialFile.name,
+          file: tempMaterialFile.file,
+          description: description
+        });
+        tempMaterialFile = null;
+      }
+
+      localStorage.setItem('muk_understanding', JSON.stringify(understandingData));
+      broadcastToMobileApp('understandingUpdated', understandingData);
+      alert('Learning materials saved successfully!');
+      editUnderstandingArticle(articleId); // Refresh
+    }
+
+    function deleteUnderstandingMaterial(articleId, materialIndex) {
+      if (understandingData[articleId] && understandingData[articleId].materials[materialIndex]) {
+        understandingData[articleId].materials.splice(materialIndex, 1);
+        localStorage.setItem('muk_understanding', JSON.stringify(understandingData));
+        broadcastToMobileApp('understandingUpdated', understandingData);
+        editUnderstandingArticle(articleId); // Refresh
+      }
+    }
+
+    // Storage Functions
+    function saveArticles() {
+      localStorage.setItem('muk_articles', JSON.stringify(articles));
+      localStorage.setItem('muk_last_sync', new Date().toLocaleTimeString());
+    }
+
+    // Broadcasting to Mobile App
+    function broadcastToMobileApp(action, data) {
+      const event = new CustomEvent('mukAdminUpdate', {
+        detail: { action, data, timestamp: new Date().toISOString() }
+      });
+      window.dispatchEvent(event);
+      
+      // Also save to localStorage for cross-tab communication
+      localStorage.setItem('muk_admin_broadcast', JSON.stringify({ action, data, timestamp: new Date().toISOString() }));
+    }
+
+    // Article Search
+    const searchInput = document.getElementById('article-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', displayArticles);
+    }
+
+    // Initialize
+    loadArticles();
+    loadCategories();
+    const settingsTotal = document.getElementById('settings-total-articles');
+    if (settingsTotal) {
+      settingsTotal.textContent = articles.length;
+    }
+
+    // Demo Articles
+    if (articles.length === 0) {
+      articles = [
+        {
+          id: 1,
+          title: 'Novel CAR-T Cell Therapy Shows Promise in Solid Tumor Treatment',
+          category: 'Oncology',
+          description: 'A breakthrough study demonstrates enhanced efficacy of modified CAR-T cells targeting tumor microenvironment...',
+          authors: 'Dr. Sarah Mitchell et al.',
+          institution: 'Harvard Medical School, USA',
+          publicationDate: '2024-01-15',
+          pdfName: 'car-t-therapy.pdf',
+          pdfFile: true,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 2,
+          title: 'Gut Microbiome Modulation Enhances Immune Response to Vaccines',
+          category: 'Immunology',
+          description: 'Research reveals how specific probiotic strains can significantly boost antibody production following vaccination...',
+          authors: 'Prof. James Okello et al.',
+          institution: 'Makerere University, Uganda',
+          publicationDate: '2023-12-10',
+          pdfName: 'microbiome-vaccines.pdf',
+          pdfFile: true,
+          createdAt: new Date().toISOString()
+        }
+      ];
+      saveArticles();
+      loadArticles();
+    }
+    
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw-admin.js', { scope: '/' }).then(reg => {
+        console.log('Admin app service worker registered');
+      }).catch(err => {
+        console.log('Admin app service worker registration failed:', err);
+      });
+    }
+
+   // ============================================
+// SIMPLE AUTHENTICATION - localStorage only
+// ============================================
+
+const STORAGE_SESSION_KEY = 'muk_admin_session';
+const STORAGE_USER_KEY = 'muk_admin_user';
+
+// Initialize app
+function initializeApp() {
+  console.log('Initializing MUK Admin App');
+  
+  // Check if user is logged in
+  const sessionToken = localStorage.getItem(STORAGE_SESSION_KEY);
+  const user = localStorage.getItem(STORAGE_USER_KEY);
+  
+  if (sessionToken && user) {
+    // User logged in
+    showDashboard();
+    displayArticles();
+    console.log('Session restored');
+  } else {
+    // Show login screen
+    showAuthScreen();
+  }
+}
+
+// Show authentication screen
+function showAuthScreen() {
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('dashboard-screen').style.display = 'none';
+  switchAuthTab('login');
+}
+
+// Show dashboard
+function showDashboard() {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('dashboard-screen').style.display = 'flex';
+  
+  // Update header with current user info
+  const adminNameEl = document.getElementById('admin-name');
+  const user = JSON.parse(localStorage.getItem(STORAGE_USER_KEY));
+  if (adminNameEl && user) {
+    adminNameEl.textContent = user.name || 'Admin';
+  }
+}
+
+// Switch between login and register tabs
+function switchAuthTab(tab) {
+  const loginTabs = document.querySelectorAll('[onclick="switchAuthTab(\'login\')"]');
+  const registerTabs = document.querySelectorAll('[onclick="switchAuthTab(\'register\')"]');
+  const loginForm = document.getElementById('login-form');
+  const registerForm = document.getElementById('register-form');
+  
+  if (tab === 'login') {
+    loginTabs.forEach(t => t.classList.add('active'));
+    registerTabs.forEach(t => t.classList.remove('active'));
+    if (loginForm) loginForm.style.display = 'block';
+    if (registerForm) registerForm.style.display = 'none';
+  } else {
+    loginTabs.forEach(t => t.classList.remove('active'));
+    registerTabs.forEach(t => t.classList.add('active'));
+    if (loginForm) loginForm.style.display = 'none';
+    if (registerForm) registerForm.style.display = 'block';
+  }
+}
+
+// Handle login
+function handleLogin(event) {
+  event.preventDefault();
+  
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value.trim();
+  const errorEl = document.getElementById('login-error');
+  
+  if (errorEl) errorEl.style.display = 'none';
+  
+  if (!email || !password) {
+    showError('login-error', 'Please enter email and password');
+    return;
+  }
+  
+  // Get all users from localStorage
+  const users = JSON.parse(localStorage.getItem('muk_users')) || [];
+  const user = users.find(u => u.email === email && u.password === password);
+  
+  if (user) {
+    // Login successful
+    localStorage.setItem(STORAGE_SESSION_KEY, 'session_' + Date.now());
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+    document.getElementById('login-form').reset();
+    console.log('Login successful:', email);
+    // Show dashboard
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('dashboard-screen').style.display = 'flex';
+    // Update user name
+    const adminNameEl = document.getElementById('admin-name');
+    if (adminNameEl) adminNameEl.textContent = user.name || 'Admin';
+  } else {
+    showError('login-error', 'Invalid email or password');
+  }
+}
+
+// Handle registration
+function handleRegister(event) {
+  event.preventDefault();
+  
+  const name = document.getElementById('register-name').value.trim();
+  const email = document.getElementById('register-email').value.trim();
+  const password = document.getElementById('register-password').value.trim();
+  const confirmPassword = document.getElementById('register-confirm-password').value.trim();
+  const errorEl = document.getElementById('register-error');
+  
+  if (errorEl) errorEl.style.display = 'none';
+  
+  if (!name || !email || !password) {
+    showError('register-error', 'Please fill in all fields');
+    return;
+  }
+  
+  if (password.length < 6) {
+    showError('register-error', 'Password must be at least 6 characters');
+    return;
+  }
+  
+  if (password !== confirmPassword) {
+    showError('register-error', 'Passwords do not match');
+    return;
+  }
+  
+  // Get existing users
+  const users = JSON.parse(localStorage.getItem('muk_users')) || [];
+  
+  // Check if user already exists
+  if (users.find(u => u.email === email)) {
+    showError('register-error', 'Email already registered');
+    return;
+  }
+  
+  // Create new user
+  const newUser = {
+    id: users.length + 1,
+    name: name,
+    email: email,
+    password: password,
+    createdAt: new Date().toISOString()
+  };
+  
+  users.push(newUser);
+  localStorage.setItem('muk_users', JSON.stringify(users));
+  
+  // Auto-login
+  localStorage.setItem(STORAGE_SESSION_KEY, 'session_' + Date.now());
+  localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(newUser));
+  document.getElementById('register-form').reset();
+  console.log('Registration successful:', email);
+  // Show dashboard
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('dashboard-screen').style.display = 'flex';
+  // Update user name
+  const adminNameEl = document.getElementById('admin-name');
+  if (adminNameEl) adminNameEl.textContent = newUser.name || 'Admin';
+}
+
+// Handle logout
+function handleLogout() {
+  localStorage.removeItem(STORAGE_SESSION_KEY);
+  localStorage.removeItem(STORAGE_USER_KEY);
+  showAuthScreen();
+}
+
+// ============================================
+// BROADCAST TO MOBILE APP
+// ============================================
+
+function broadcastToMobileApp(event, data) {
+  console.log('Broadcasting to mobile app:', event, data);
+  
+  // Store in localStorage for mobile app to read
+  localStorage.setItem('muk_admin_broadcast', JSON.stringify({
+    event,
+    data,
+    timestamp: Date.now()
+  }));
+  
+  // Trigger custom event
+  window.dispatchEvent(new CustomEvent('mukAdminUpdate', {
+    detail: { event, data }
+  }));
+}
+
+// Show error message
+function showError(elementId, message) {
+  const errorEl = document.getElementById(elementId);
+  if (errorEl) {
+    errorEl.textContent = message;
+    errorEl.style.display = 'block';
+  } else {
+    alert(message);
+  }
+}
+
+// ============================================
+// INITIALIZE APP ON PAGE LOAD
+// ============================================
+document.addEventListener('DOMContentLoaded', initializeApp);
+
+    // Initialize app when document is ready
+    document.addEventListener('DOMContentLoaded', initializeApp);
+  </script>
+</body>
+</html>
